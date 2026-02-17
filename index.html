@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swift-Cart E-commerce</title>
+
+    <!-- font awesome  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- font integration  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet" />
+
+    <!-- tailwind+daisyui  -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- stylesheet  -->
+    <link rel="stylesheet" href="style/style.css" />
+</head>
+
+<body>
+    <header>
+        <div class="navbar items-center justify-center space-x-10 bg-base-100 shadow-sm">
+            <div class="">
+                <a href="" class="flex items-center gap-1">
+                    <span class="text-lg font-bold text-blue-800">Swift-Cart</span>
+                </a>
+            </div>
+            <div class=" lg:flex">
+                <ul class="menu menu-horizontal px-1 space-x-4">
+                    <li>
+                        <button onclick="showHome()" id="homeBtn" class="text-blue-800"> Home</button>
+                    </li>
+                    <li>
+                        <button onclick="showProduct()" id="productBtn"> Products</button>
+                    </li>
+                    <li>
+                        <a href=""> About Us</a>
+                    </li>
+                    <li>
+                        <a href="">Contact</a>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+        </div>
+    </header>
+
+    <div id="homePage">
+        <section>
+            <div
+                class="h-[500px] relative bg-[url('./Assets/banner-image.png')]  bg-cover bg-center flex flex-col  text-left px-10 md:px-40 justify-center space-y-5">
+                <div class="absolute inset-0 bg-black/50"></div>
+                <h1 class="relative text-white text-4xl text-left font-bold items-center">Best Collection For You<h1>
+                    </h1>
+                    <p class="relative text-white  text-left font-bold items-center">
+                        Discver the latest trends in fasion, electronics and more. Shop with confidence and style at
+                        Swift-Cart.
+                    </p>
+                    <button class="relative btn btn-primary w-30">Shop Now</button>
+
+            </div>
+
+        </section>
+        <section class="w-3/4 mx-auto mb-5">
+            <div class="items-center text-center my-5 space-y-4">
+                <h1 class="text-black font-bold text-xl">
+                    Why choose us
+                </h1>
+                <p>
+                    We provide the best shopping experince with top notch services
+                </p>
+            </div>
+            <div class="flex mx-auto space-x-4 justify-center items-center mb-4">
+                <div class="card card-border bg-base-100 w-96 rounded-lg">
+                    <div class="card-body">
+                        <i
+                            class="fa-regular fa-truck text-blue-700 shadow-lg shadow-gray-500/50 border border-gray-300 p-1 text-center rounded-lg"></i>
+                        <h2 class="card-title">Fast delivery</h2>
+                        <p>Get your orders delivered to your doorsteps quickly and efficiently</p>
+                    </div>
+                </div>
+                <div class="card card-border bg-base-100 w-96 rounded-lg">
+                    <div class="card-body">
+                        <i
+                            class="fa-solid fa-headphones text-blue-700 shadow-lg shadow-gray-500/50 border border-gray-300 p-1 text-center rounded-lg"></i>
+                        <h2 class="card-title">24/7 Support</h2>
+                        <p>Our support team is available around the clock to aisst you.</p>
+                    </div>
+                </div>
+                <div class="card card-border bg-base-100 w-96 rounded-lg">
+                    <div class="card-body">
+                        <i
+                            class="fa-solid fa-shield-heart text-blue-700 shadow-lg shadow-gray-500/50 border border-gray-300 p-1 text-center rounded-lg"></i>
+                        <h2 class="card-title">Secure Payment</h2>
+                        <p>Experience safe and secure payments with our encrypted payment systems</p>
+                    </div>
+                </div>
+                <div class="card card-border bg-base-100 w-96 rounded-lg mb-4">
+                    <div class="card-body">
+                        <i
+                            class="fa-solid fa-recycle text-blue-700 shadow-lg shadow-gray-500/50 border border-gray-300 p-1 text-center rounded-lg"></i>
+                        <h2 class="card-title">Easy Returns</h2>
+                        <p>Not satisfied? Return your products easily within 30 days</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="w-3/4 mx-auto my-4">
+            <h1 class="text-black text-left font-black text-2xl">
+                Trending Now
+            </h1>
+            <div id="cardContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            </div>
+        </section>
+    </div>
+
+
+
+    <div id="productPage">
+        <section class="w-3/4 mx-auto my-4">
+            <h1 class="text-black text-left font-black text-2xl">
+                Our Products
+            </h1>
+            <div id="cat-container" class="flex gap-5 flex-wrap justify-center"></div>
+            <div id="prodContainer" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            </div>
+             <dialog id="prod-modal" class="modal modal-bottom sm:modal-middle">
+            <div class="modal-box">
+                <div id="details-container" class="space-y-5"></div>
+                <div class="modal-action">
+                    <form method="dialog">
+                        <!-- if there is a button in form, it will close the modal -->
+                        <button class="btn">Close</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
+        </section>
+       
+
+    </div>
+
+    <footer class="w-3/4 mx-auto mb-10">
+        <footer
+            class="footer sm:footer-horizontal bg-base-200  text-white bg-cyan-950 text-base-content p-10 rounded-lg">
+            <aside>
+                <p>
+                    Swift-Cart
+                    <br />
+                    Your One-stop shop for all your fashion and lifestyle needs. Quality products, fast delivery, and
+                    excelent support.
+                </p>
+            </aside>
+            <nav>
+                <h6 class="footer-title">Services</h6>
+                <a class="link link-hover">Branding</a>
+                <a class="link link-hover">Design</a>
+                <a class="link link-hover">Marketing</a>
+                <a class="link link-hover">Advertisement</a>
+            </nav>
+            <nav>
+                <h6 class="footer-title">Company</h6>
+                <a class="link link-hover">About us</a>
+                <a class="link link-hover">Contact</a>
+                <a class="link link-hover">Jobs</a>
+                <a class="link link-hover">Press kit</a>
+            </nav>
+            <nav>
+                <h6 class="footer-title">Legal</h6>
+                <a class="link link-hover">Terms of use</a>
+                <a class="link link-hover">Privacy policy</a>
+                <a class="link link-hover">Cookie policy</a>
+            </nav>
+            <form>
+                <h6 class="footer-title">Newsletter</h6>
+                <fieldset class="w-80">
+                    <label>Enter your email address</label>
+                    <div class="join">
+                        <input type="text" placeholder="username@site.com" class="input input-bordered join-item" />
+                        <button class="btn btn-primary join-item">Subscribe</button>
+                    </div>
+                </fieldset>
+            </form>
+        </footer>
+    </footer>
+
+    <script src="./script/script.js"></script>
+</body>
+
+</html>
